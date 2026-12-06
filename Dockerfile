@@ -3,7 +3,6 @@
 # renovate: datasource=github-releases packageName=librenms/librenms versioning=semver
 ARG LIBRENMS_VERSION="26.11.0"
 ARG ALPINE_VERSION="3.24"
-ARG SYSLOGNG_VERSION="4.11.0-r0"
 
 FROM tianon/gosu:latest AS gosu
 
@@ -73,6 +72,7 @@ RUN apk --update --no-cache add \
     s6-overlay \
     sed \
     shadow \
+    syslog-ng \
     ttf-dejavu \
     tzdata \
     util-linux \
@@ -100,9 +100,6 @@ RUN apk --update --no-cache add \
   && setcap cap_net_raw+ep /usr/sbin/fping6 \
   && setcap cap_net_raw+ep /usr/lib/monitoring-plugins/check_icmp \
   && setcap cap_net_raw+ep /usr/lib/monitoring-plugins/check_ping
-
-ARG SYSLOGNG_VERSION
-RUN apk --update --no-cache add syslog-ng=${SYSLOGNG_VERSION}
 
 ENV S6_BEHAVIOUR_IF_STAGE2_FAILS="2" \
   S6_STAGE2_HOOK="/etc/s6-overlay/scripts/runtime-bundles" \
