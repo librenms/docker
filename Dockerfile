@@ -2,7 +2,7 @@
 
 # renovate: datasource=github-releases packageName=librenms/librenms versioning=semver
 ARG LIBRENMS_VERSION="26.11.0"
-ARG ALPINE_VERSION="3.24"
+ARG ALPINE_VERSION="3.25"
 
 FROM tianon/gosu:latest AS gosu
 
