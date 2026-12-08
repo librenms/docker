@@ -70,6 +70,8 @@ sed -i "s|;max_input_vars.*|max_input_vars = ${MAX_INPUT_VARS}|g" /etc/php84/php
 echo "Setting OpCache configuration..."
 sed -e "s/@OPCACHE_MEM_SIZE@/$OPCACHE_MEM_SIZE/g" \
   /tpls/etc/php84/conf.d/opcache.ini >/etc/php84/conf.d/opcache.ini
+mkdir -p /tmp/opcache
+chown librenms:librenms /tmp/opcache
 
 # SNMP
 echo "Updating SNMP community..."
