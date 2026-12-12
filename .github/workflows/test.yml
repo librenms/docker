@@ -27,7 +27,7 @@ env:
 jobs:
   test:
     if: github.repository == 'librenms/docker'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     continue-on-error: ${{ matrix.version == 'master' }}
     strategy:
       fail-fast: false
@@ -43,16 +43,16 @@ jobs:
           echo "LIBRENMS_VERSION=${{ matrix.version }}" >> $GITHUB_ENV
       -
         name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       -
         name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       -
         name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       -
         name: Build
-        uses: docker/bake-action@v7
+        uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
         with:
           source: .
           targets: image-local
@@ -74,7 +74,7 @@ jobs:
           LIBRENMS_CONTAINER: ${{ env.CONTAINER_NAME }}
       -
         name: Check container logs
-        uses: crazy-max/.github/.github/actions/container-logs-check@v1
+        uses: crazy-max/.github/.github/actions/container-logs-check@f91220cba053bd54299ba645a599ee8ed436f222 # v1.11.0
         with:
           name: ${{ env.CONTAINER_NAME }}
           log_check: "ready to handle connections"
