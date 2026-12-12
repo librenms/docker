@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
 
-# renovate: datasource=github-releases packageName=librenms/librenms versioning=semver
+# renovate: datasource=github-releases depName=librenms/librenms
 ARG LIBRENMS_VERSION="26.11.0"
+# renovate: datasource=docker depName=alpine versioning=docker
 ARG ALPINE_VERSION="3.25"
 
 FROM tianon/gosu:latest AS gosu
