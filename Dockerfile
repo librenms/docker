@@ -134,6 +134,11 @@ RUN apk --update --no-cache add -t build-dependencies \
   && echo "foreach (glob(\"${LIBRENMS_PATH}/config.d/*.php\") as \$filename) include \$filename;" >> config.php \
   && chown -R librenms:librenms ${LIBRENMS_PATH} \
   && su librenms -s /bin/sh -c "COMPOSER_CACHE_DIR=/tmp composer install --no-dev --no-interaction --no-ansi" \
+  # vendor and the composer files are written by plugin/composer installs at runtime, and the
+  # container commonly runs under a custom PUID/PGID, so the runtime permission pass skips them on
+  # purpose (https://github.com/librenms/docker/issues/557) - give them write access here instead
+  && chmod -R a+rwX vendor \
+  && chmod a+rw composer.json composer.lock \
   && apk del build-dependencies \
   && rm -rf .git \
     html/plugins/Test \
