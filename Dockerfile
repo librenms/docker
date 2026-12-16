@@ -29,6 +29,7 @@ RUN apk --update --no-cache add \
     mariadb-client \
     monitoring-plugins \
     mtr \
+    nagios-plugins-snmp \
     net-snmp \
     net-snmp-tools \
     nginx \
@@ -91,6 +92,7 @@ RUN apk --update --no-cache add \
   && apk del build-dependencies \
   && rm -rf /var/www/* /tmp/* \
   && echo "/usr/sbin/fping -6 \$@" > /usr/sbin/fping6 \
+  && ln -s /usr/lib/nagios/plugins/check_snmp /usr/lib/monitoring-plugins/check_snmp \
   && chmod +x /usr/sbin/fping6 \
   && chmod u+s,g+s \
     /bin/ping \
